@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة أ. عبدالباسط محمد للرياضيات | الصف الثالث الإعدادي - ف2 (2026/2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#1e1b4b',
+              primary: '#3730a3',
+              teal: '#0d9488',
+              gold: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .math-pill {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      direction: rtl;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .print-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast / Message Box -->
+  <div id="toastBox" class="fixed bottom-5 left-5 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-2xl border border-slate-700 flex items-center gap-3 text-sm font-semibold">
+    <span id="toastIcon" class="text-amber-400">✦</span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Top Header (Mobile + Desktop bar) -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 lg:px-6 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <button id="openDrawerBtn" type="button" class="lg:hidden p-2.5 rounded-xl bg-indigo-50 text-indigo-900 hover:bg-indigo-100 transition" aria-label="فتح القائمة">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-900 via-indigo-700 to-teal-600 text-white flex items-center justify-center font-black text-lg shadow-md">
+          ∑
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-indigo-950 leading-tight">منصة أ. عبدالباسط محمد للرياضيات</h1>
+          <p class="text-xs text-slate-500 font-medium">الصف الثالث الإعدادي • الفصل الدراسي الثاني (2026 / 2027م) • مملكة البحرين</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap">
+      <button id="exportJsonBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 border border-indigo-200 transition">
+        تصدير JSON
+      </button>
+      <button id="exportCsvBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 hover:bg-teal-100 border border-teal-200 transition">
+        تصدير CSV
+      </button>
+      <button id="printBtn" type="button" class="hidden sm:inline-flex px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+        طباعة
+      </button>
+      <button id="resetAllBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition">
+        إعادة ضبط
+      </button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 relative">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="drawerBackdrop" class="no-print fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="no-print fixed lg:sticky top-[69px] right-0 h-[calc(100vh-69px)] w-72 bg-indigo-950 text-indigo-100 z-40 transform translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between p-4 overflow-y-auto scrollbar-thin">
+      <div>
+        <div class="rounded-2xl bg-indigo-900/70 border border-indigo-800/80 p-3.5 mb-4">
+          <div class="text-xs text-amber-300 font-bold mb-1">مدرسة البلاد القديم الابتدائية الإعدادية للبنين</div>
+          <div class="text-sm font-extrabold text-white">أ. عبدالباسط محمد السيد</div>
+          <div class="text-[11px] text-indigo-300 mt-0.5">بالتنسيق مع: أ. حمزة ميرزا • إدارة: أ. محمد إبراهيم ناصر</div>
+        </div>
+
+        <nav class="space-y-1.5" aria-label="الأقسام الرئيسية">
+          <button data-tab="overview" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-right bg-indigo-800 text-white">
+            <span>🏠</span>
+            <span>الرئيسية</span>
+          </button>
+          <button data-tab="curriculum" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-right hover:bg-indigo-900 text-indigo-200">
+            <span>📘</span>
+            <span>المنهج والدروس (26 درساً)</span>
+          </button>
+          <button data-tab="assessments" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-right hover:bg-indigo-900 text-indigo-200">
+            <span>📝</span>
+            <span>التقييمات والاختبارات</span>
+          </button>
+          <button data-tab="classes" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-right hover:bg-indigo-900 text-indigo-200">
+            <span>👥</span>
+            <span>لوحة الطلاب والمعلم (129)</span>
+          </button>
+          <button data-tab="badges" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-right hover:bg-indigo-900 text-indigo-200">
+            <span>🏅</span>
+            <span>الأوسمة والمتابعة</span>
+          </button>
+          <button data-tab="national" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-right hover:bg-indigo-900 text-indigo-200">
+            <span>🏛️</span>
+            <span>الامتحانات الوطنية</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-indigo-800/70 text-xs text-indigo-300 space-y-1">
+        <div class="flex items-center justify-between">
+          <span>إنجاز المنهج:</span>
+          <span id="sidebarProgressText" class="font-bold text-amber-300">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-indigo-900 overflow-hidden">
+          <div id="sidebarProgressBar" class="h-full bg-gradient-to-l from-amber-400 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="pt-2 text-[11px] text-indigo-400">جميع التعديلات تُحفظ تلقائياً في المتصفح (localStorage).</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6">
+
+      <!-- 1. OVERVIEW TAB -->
+      <section id="tab-overview" class="tab-panel space-y-6">
+        <!-- Welcome Banner -->
+        <div class="rounded-3xl bg-gradient-to-bl from-indigo-950 via-indigo-900 to-teal-800 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+          <div class="relative z-10 max-w-3xl space-y-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
+              مملكة البحرين • وزارة التربية والتعليم • النسخة المطورة 2026 / 2027م
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black leading-snug">
+              أهلاً بكم في منصة أ. عبدالباسط محمد للرياضيات
+            </h2>
+            <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+              منصة تعليمية وتدريبية متكاملة لطلاب الصف الثالث الإعدادي — الفصل الدراسي الثاني في
+              <strong class="text-white">مدرسة البلاد القديم الابتدائية الإعدادية للبنين</strong>، بديلة عن الدفتر المدرسي وتشمل ملخصات المفاهيم، والأنشطة المتمايزة بأربعة مستويات، والتقييمات التفاعلية، وسجلات المتابعة لفرق <span class="text-amber-300 font-bold">3ع1 — 3ع4</span>.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="button" onclick="switchTab('curriculum')" class="px-5 py-2.5 rounded-2xl bg-amber-400 text-slate-950 font-extrabold text-sm hover:bg-amber-300 transition shadow">
+                استعراض المنهج والدروس
+              </button>
+              <button type="button" onclick="switchTab('assessments')" class="px-5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 transition">
+                بدء اختبار تفاعلي
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">الفصول الدراسية</div>
+            <div class="text-3xl font-black text-indigo-900 mt-1">4</div>
+            <div class="text-xs text-teal-700 font-semibold mt-1">الفصول 6، 7، 8، 9</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">إجمالي الدروس</div>
+            <div class="text-3xl font-black text-teal-700 mt-1">26</div>
+            <div class="text-xs text-slate-500 font-semibold mt-1">ملخص + أنشطة متمايزة</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">إجمالي الطلاب</div>
+            <div id="kpiTotalStudents" class="text-3xl font-black text-indigo-950 mt-1">129</div>
+            <div class="text-xs text-indigo-700 font-semibold mt-1">3ع1 (35) • 3ع2 (32) • 3ع3 (31) • 3ع4 (31)</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">مستويات التمايز</div>
+            <div class="text-3xl font-black text-amber-600 mt-1">4</div>
+            <div class="text-xs text-slate-500 font-semibold mt-1">مباشر • متوسط • عليا • وطنية</div>
+          </div>
+        </div>
+
+        <!-- Quick Chapter Progress Cards -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-indigo-950">تقدم إنجاز الفصول الدراسية</h3>
+            <span class="text-xs text-slate-500 font-semibold">انقر على أي فصل للانتقال لدروسه</span>
+          </div>
+          <div id="overviewChaptersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- الاتفاقية التربوية الثلاثية -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950">الاتفاقية التربوية الثلاثية (الطالب - ولي الأمر - معلم المادة)</h3>
+              <p class="text-xs text-slate-500">شراكة تربوية فاعلة للارتقاء بالمستوى التحصيلي والسلوكي خلال الفصل الدراسي الثاني 2026 / 2027م</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold">مذكرة التميز • صـ 4</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4 space-y-2">
+              <div class="font-extrabold text-indigo-950">أولاً: التزامات الطالب (بطل الرياضيات)</div>
+              <ul class="list-disc pr-4 text-slate-700 space-y-1 text-xs leading-relaxed">
+                <li>إحضار المذكرة والكتاب والأدوات الهندسية الكاملة في كل حصة.</li>
+                <li>الالتزام بالانضباط الصفي والمشاركة الإيجابية في الأنشطة.</li>
+                <li>حل التدريبات والواجبات المتمايزة بخط واضح وتسليمها في الموعد.</li>
+                <li>المراجعة المستمرة والاستعداد للتطبيقات والامتحانات الوطنية.</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl bg-teal-50/70 border border-teal-100 p-4 space-y-2">
+              <div class="font-extrabold text-teal-950">ثانياً: التزامات ولي الأمر الكريم</div>
+              <ul class="list-disc pr-4 text-slate-700 space-y-1 text-xs leading-relaxed">
+                <li>متابعة مذكرة الطالب أسبوعياً والاطلاع على ملاحظات المعلم.</li>
+                <li>تهيئة البيئة المنزلية المناسبة ومتابعة الأنشطة الإلكترونية والورقية.</li>
+                <li>التواصل المستمر مع معلم المادة عبر قنوات المدرسة الرسمية.</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl bg-amber-50/70 border border-amber-100 p-4 space-y-2">
+              <div class="font-extrabold text-amber-950">ثالثاً: التزامات معلم المادة</div>
+              <ul class="list-disc pr-4 text-slate-700 space-y-1 text-xs leading-relaxed">
+                <li>تقديم شرح مبسط ومشوق يراعي الفروق الفردية والتعلم النشط.</li>
+                <li>تصحيح المذكرة بانتظام وتقديم تغذية راجعة وصفية بناءة.</li>
+                <li>تكريم الطلبة المتميزين والمنضبطين بأوسمة التميز دورياً.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CURRICULUM TAB -->
+      <section id="tab-curriculum" class="tab-panel hidden space-y-6">
+        <div class="rounded-3xl bg-white border border-slate-200 p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-black text-indigo-950">المنهج والدروس (26 درساً)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">ملخصات المفاهيم، التدريبات الصفية الموجهة، والأنشطة المتمايزة بأربعة مستويات مع الإجابات النموذجية.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="chapterFilterBar"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Lessons List -->
+          <div class="lg:col-span-4 space-y-2 max-h-[75vh] overflow-y-auto scrollbar-thin pr-1" id="lessonsSidebarList"></div>
+
+          <!-- Active Lesson Detail -->
+          <div class="lg:col-span-8 space-y-5" id="lessonDetailPanel"></div>
+        </div>
+      </section>
+
+      <!-- 3. ASSESSMENTS TAB -->
+      <section id="tab-assessments" class="tab-panel hidden space-y-6">
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-black text-indigo-950">التقييمات والاختبارات التفاعلية</h2>
+              <p class="text-xs text-slate-500">أدوات التقويم الثمانية المعتمدة في بطاقة المتابعة + اختبار تفاعلي فوري ومراجعة ختامية شاملة.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="startQuizBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-900 text-white text-xs font-extrabold hover:bg-indigo-800 transition">
+                بدء الاختبار التفاعلي
+              </button>
+              <button id="resetQuizBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+                إعادة المحاولة
+              </button>
+            </div>
+          </div>
+
+          <!-- 8 Assessment Tools Grid -->
+          <div id="assessmentToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Live Interactive Quiz Box -->
+        <div id="quizContainer" class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950">اختبار المراجعة الشاملة والامتحانات الوطنية</h3>
+              <p class="text-xs text-slate-500">يشمل الفصول السادس، السابع، الثامن، والتاسع مع تصحيح فوري وشرح للخطوات.</p>
+            </div>
+            <div id="quizScoreBadge" class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs font-black">
+              النتيجة: —
+            </div>
+          </div>
+          <div id="quizQuestionsList" class="space-y-4"></div>
+          <div class="flex justify-end">
+            <button id="submitQuizBtn" type="button" class="px-6 py-3 rounded-2xl bg-teal-600 text-white font-extrabold text-sm hover:bg-teal-700 transition shadow">
+              تسليم الاختبار واحتساب الدرجة
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CLASSES & GRADEBOOK TAB -->
+      <section id="tab-classes" class="tab-panel hidden space-y-5">
+        <div class="rounded-3xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-black text-indigo-950">لوحة الطلاب والمعلم (129 طالباً)</h2>
+              <p class="text-xs text-slate-500">قوائم الفرق الرسمية المعتمدة من مدرسة البلاد القديم الابتدائية الإعدادية للبنين مع رصد الدرجات والواجبات والسلوك.</p>
+            </div>
+            <div class="flex flex-wrap gap-2" id="classTabsBar"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div class="relative flex-1">
+              <input id="studentSearchInput" type="text" placeholder="ابحث باسم الطالب أو الرقم الشخصي..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div id="classStatsSummary" class="text-xs font-bold text-indigo-900 bg-indigo-50 px-4 py-2.5 rounded-xl border border-indigo-100"></div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto scrollbar-thin">
+            <table class="w-full text-right text-xs sm:text-sm border-collapse">
+              <thead class="bg-indigo-950 text-white">
+                <tr>
+                  <th class="p-3 font-bold">#</th>
+                  <th class="p-3 font-bold">اسم الطالب</th>
+                  <th class="p-3 font-bold">الرقم الشخصي</th>
+                  <th class="p-3 font-bold text-center">تشخيصي (20)</th>
+                  <th class="p-3 font-bold text-center">قصير 1-4 (40)</th>
+                  <th class="p-3 font-bold text-center">منتصف (20)</th>
+                  <th class="p-3 font-bold text-center">أنشطة (10)</th>
+                  <th class="p-3 font-bold text-center">تجريبي (20)</th>
+                  <th class="p-3 font-bold text-center">المجموع (110)</th>
+                  <th class="p-3 font-bold text-center">التقدير</th>
+                  <th class="p-3 font-bold text-center">الواجب</th>
+                  <th class="p-3 font-bold text-center">السلوك</th>
+                </tr>
+              </thead>
+              <tbody id="gradebookTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BADGES & WEEKLY TRACKING TAB -->
+      <section id="tab-badges" class="tab-panel hidden space-y-6">
+        <!-- Badges Board -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
+          <h2 class="text-xl font-black text-indigo-950">لوحة أوسمة التميز</h2>
+          <div id="badgesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- 14-Week Homework & Correction Tracker -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950">سجل متابعة تصحيح المذكرة والواجبات (14 أسبوعاً)</h3>
+              <p class="text-xs text-slate-500">توثيق أسبوعي لإنجاز الدروس وتقدير المعلم وإطلاع ولي الأمر.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto scrollbar-thin">
+            <table class="w-full text-right text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-900 text-white">
+                <tr>
+                  <th class="p-3">الأسبوع</th>
+                  <th class="p-3">التاريخ (2027)</th>
+                  <th class="p-3">الدروس المنجزة</th>
+                  <th class="p-3">التقدير</th>
+                  <th class="p-3">إطلاع ولي الأمر</th>
+                </tr>
+              </thead>
+              <tbody id="weeklyTrackerBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Parent Communication Log -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold text-indigo-950">سجل المراسلات والتواصل بين المعلم وولي الأمر</h3>
+          <form id="commForm" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <input id="commStudent" type="text" required placeholder="اسم الطالب / الفرقة" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="commNote" type="text" required placeholder="رسالة أو ملاحظة معلم المادة..." class="md:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <button type="submit" class="rounded-xl bg-indigo-900 text-white font-bold text-sm px-4 py-2 hover:bg-indigo-800 transition">إضافة رسالة</button>
+          </form>
+          <div id="commList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+    
+    <section id="tab-national" class="tab-panel hidden space-y-6">
+      <div class="card">
+        <h2>الامتحانات الوطنية والنماذج السابقة (مملكة البحرين)</h2>
+        <p>ملفات المراجعة المعتمدة المدمجة في خطة الاستعداد للامتحان الوطني للصف الثالث الإعدادي:</p>
+        <div class="grid-3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px;">
+          <div class="card" style="border:1px solid #e2e8f0;padding:16px;border-radius:12px;">
+            <h3>امتحان الوطنية رياضيات 2024</h3>
+            <p>20 صفحة • 40 سؤالاً اختيارياً • تغطية شاملة للجبر والهندسة والإحصاء.</p>
+          </div>
+          <div class="card" style="border:1px solid #e2e8f0;padding:16px;border-radius:12px;">
+            <h3>نموذج إجابة امتحان وطنية ريض 2024</h3>
+            <p>مرجع التصحيح المعتمد لمتابعة إجابات الطلاب وتحليل نقاط القوة والضعف.</p>
+          </div>
+          <div class="card" style="border:1px solid #e2e8f0;padding:16px;border-radius:12px;">
+            <h3>الامتحانات الوطنية رياضيات 2023</h3>
+            <p>24 صفحة • 50 سؤالاً تدريبياً لإثراء بنك الأسئلة والاختبارات التجريبية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (Chapters, 26 Lessons, 8 Assessments, 4 Classes)
+    // =========================================================================
+    const STORAGE_KEY = 'abdelbaset_math_3prep_t2_2027_v1';
+
+    const CHAPTERS = [
+      { id: 6, title: 'الفصل السادس: كثيرات الحدود', badge: 'وسام الإتقان الجبري', color: 'from-indigo-700 to-blue-600' },
+      { id: 7, title: 'الفصل السابع: التحليل والمعادلات التربيعية', badge: 'وسام فارس المعادلات', color: 'from-teal-700 to-emerald-600' },
+      { id: 8, title: 'الفصل الثامن: العلاقات في المثلثات', badge: 'وسام المهندس الصغير', color: 'from-amber-700 to-orange-600' },
+      { id: 9, title: 'الفصل التاسع: الأشكال الرباعية والتشابه', badge: 'وسام عبقري الهندسة', color: 'from-purple-800 to-indigo-700' },
+    ];
+
+    const LESSONS = [
+      // الفصل 6
+      { id: '6-1', chapter: 6, code: '6-1', title: 'ضرب وحيدات الحد', pages: '8–9', objectives: 'ضرب وحيدات الحد باستعمال خصائص الأسس وتبسيط تعابير تتضمن قوى القوى.', summary: 'أᵐ × أⁿ = أᵐ⁺ⁿ ، (أᵐ)ⁿ = أᵐⁿ ، (أ ب)ᵐ = أᵐ بᵐ.', guided: 'بسط: (ـ2 أ ب²)(6 أ³ ب) = ـ12 أ⁴ ب³.', levels: {
+        l1: { q: 'بسط: (4 ك²)(ك³)', hint: 'اجمع أسس ك', ans: '4 ك⁵' },
+        l2: { q: 'بسط: (2 س ص²)(3 س³ ص⁴)', hint: 'اضرب المعاملات واجمع الأسس', ans: '6 س⁴ ص⁶' },
+        l3: { q: 'هندسة: مساحة مثلث قاعدته 4 أ ب وارتفاعه 6 أ ب²', hint: '½ × القاعدة × الارتفاع', ans: '12 أ² ب³' },
+        l4: { q: 'إذا كان (2 سⁿ)³ = 8 س¹²، فما قيمة ن؟', hint: '3ن = 12', ans: 'ن = 4' },
+      }},
+      { id: '6-2', chapter: 6, code: '6-2', title: 'قسمة وحيدات الحد', pages: '10–11', objectives: 'قسمة وحيدات الحد وتبسيط تعابير تتضمن أسساً صفرية وسالبة.', summary: 'أᵐ ÷ أⁿ = أᵐ⁻ⁿ ، أ⁰ = 1 (أ ≠ 0) ، أ⁻ⁿ = 1/أⁿ.', guided: 'بسط: س⁵ ص⁻² ÷ س² ص³ = س³ / ص⁵.', levels: {
+        l1: { q: 'بسط: س⁹ ÷ س⁴', hint: 'اطرح الأسس', ans: 'س⁵' },
+        l2: { q: 'بسط: (12 أ⁴ ب³) ÷ (4 أ ب⁵)', hint: 'اقسم المعاملات واطرح الأسس', ans: '3 أ³ / ب²' },
+        l3: { q: 'اكتشف الخطأ: س⁷ ÷ س³ = س⁴ أم س¹⁰؟', hint: 'القسمة تطرح الأسس', ans: 'س⁴ هي الصحيحة' },
+        l4: { q: 'أبسط صورة للتعبير (س⁻³ ص²)⁰', hint: 'أي مقدار غير صفري أس 0 يساوي 1', ans: '1' },
+      }},
+      { id: '6-3', chapter: 6, code: '6-3', title: 'كثيرات الحدود', pages: '12–13', objectives: 'تمييز كثيرة الحدود وتحديد درجتها وكتابتها بالصورة القياسية.', summary: 'الدرجة هي أكبر درجة لحد، والمعامل الرئيس هو معامل الحد الأول بعد الترتيب التنازلي.', guided: '6 س⁴ - 3 س² + 5: الدرجة 4، المعامل الرئيس 6، ثلاثية حدود.', levels: {
+        l1: { q: 'حدد درجة 5 س³ - 2 س + 9', hint: 'أكبر أس', ans: 'الدرجة الثالثة (3)' },
+        l2: { q: 'اكتب 7 - 2 ص³ + 9 ص⁶ بالصورة القياسية', hint: 'رتب تنازلياً حسب الأس', ans: '9 ص⁶ - 2 ص³ + 7' },
+        l3: { q: 'اكتب ثلاثية حدود من الدرجة 5 معاملها الرئيس -4 وحدها الثابت 9', hint: 'مثال: -4 س⁵ + س² + 9', ans: '-4 س⁵ + س² + 9' },
+        l4: { q: 'ما درجة كثيرة الحدود 5 س ص⁴ - 2 س + 9 ص؟', hint: 'اجمع أسس المتغيرات في كل حد', ans: 'الدرجة 5' },
+      }},
+      { id: '6-4', chapter: 6, code: '6-4', title: 'جمع كثيرات الحدود وطرحها', pages: '14–15', objectives: 'جمع كثيرات الحدود وطرحها بتجميع الحدود المتشابهة.', summary: 'نجمع/نطرح معاملات الحدود المتشابهة فقط، وفي الطرح نعكس إشارات المطروح.', guided: '(3 س² + 5 س) + (2 س² - س) = 5 س² + 4 س.', levels: {
+        l1: { q: '(4 س + 6) + (5 س - 2)', hint: 'اجمع المتشابه', ans: '9 س + 4' },
+        l2: { q: '(6 س² + 2 س - 1) - (3 س² - 5 س + 7)', hint: 'اعكس إشارات القوس الثاني', ans: '3 س² + 7 س - 8' },
+        l3: { q: 'محيط مثلث 9 س² + 5 س - 2 وضلعاه 3 س² + 2 س و 4 س² - س + 5. أوجد الثالث', hint: 'المحيط - مجموع الضلعين', ans: '2 س² + 4 س - 7' },
+        l4: { q: 'إذا كان أ = 2 س² - 3 س + 4 ، ب = س² + 5 س - 1، أوجد 3 أ - ب', hint: 'عوض ثم بسط', ans: '5 س² - 14 س + 13' },
+      }},
+      { id: '6-5', chapter: 6, code: '6-5', title: 'ضرب وحيدة حد في كثيرة حدود', pages: '16–17', objectives: 'تطبيق خاصية التوزيع في الضرب وحل المعادلات المرتبطة.', summary: 'أ(ب + جـ) = أ ب + أ جـ.', guided: '3 س(2 س² - 5 س + 4) = 6 س³ - 15 س² + 12 س.', levels: {
+        l1: { q: 'أوجد ناتج: 5 س(س + 6)', hint: 'وزع 5 س', ans: '5 س² + 30 س' },
+        l2: { q: 'بسط: 3 ك(2 ك - 5) - 2(ك² - 4)', hint: 'فك الأقواس ثم اجمع', ans: '4 ك² - 15 ك + 8' },
+        l3: { q: 'مستطيل (3 س + 4) × 2 س اقتُطع منه مربع س². أوجد المساحة المتبقية', hint: '6 س² + 8 س - س²', ans: '5 س² + 8 س' },
+        l4: { q: 'حل المعادلة: 2(س + 4) + 3 س = 23', hint: '5 س + 8 = 23', ans: 'س = 3' },
+      }},
+      { id: '6-6', chapter: 6, code: '6-6', title: 'ضرب كثيرات الحدود', pages: '18–19', objectives: 'ضرب ثنائيتي حد وكثيرتي حدود باستعمال التوزيع بالترتيب.', summary: '(س + أ)(س + ب) = س² + (أ + ب)س + أ ب.', guided: '(س + 4)(س + 6) = س² + 10 س + 24.', levels: {
+        l1: { q: 'أوجد ناتج: (س + 3)(س + 5)', hint: 'الأول×الأول + ...', ans: 'س² + 8 س + 15' },
+        l2: { q: 'بسط: (5 ص - 2)(2 ص - 4)', hint: 'راعِ الإشارات السالبة', ans: '10 ص² - 24 ص + 8' },
+        l3: { q: 'مستطيل أبعاده (2 س + 5) و (س + 3). أوجد مساحته عند س = 4', hint: 'المساحة = 2 س² + 11 س + 15', ans: '91 سم²' },
+        l4: { q: 'إذا كان (س + أ)(س - 5) = س² + 2 س - 35، فما قيمة أ؟', hint: '-5 أ = -35', ans: 'أ = 7' },
+      }},
+      { id: '6-7', chapter: 6, code: '6-7', title: 'حالات خاصة من ضرب كثيرات الحدود', pages: '20–21', objectives: 'إيجاد مربع مجموع حدين، مربع الفرق، والفرق بين مربعين.', summary: '(أ ± ب)² = أ² ± 2 أ ب + ب² ، (أ + ب)(أ - ب) = أ² - ب².', guided: '(س + 5)² = س² + 10 س + 25.', levels: {
+        l1: { q: 'أوجد ناتج: (ص + 6)²', hint: 'مربع الأول + ضعف الأول×الثاني + مربع الثاني', ans: 'ص² + 12 ص + 36' },
+        l2: { q: 'أوجد ناتج: (3 س - 5)(3 س + 5)', hint: 'فرق بين مربعين', ans: '9 س² - 25' },
+        l3: { q: 'احسب ذهنياً: 52 × 48', hint: '(50 + 2)(50 - 2)', ans: '2496' },
+        l4: { q: 'إذا كان أ + ب = 8 ، أ - ب = 3، فما قيمة أ² - ب²؟', hint: '(أ + ب)(أ - ب)', ans: '24' },
+      }},
+      // الفصل 7
+      { id: '7-1', chapter: 7, code: '7-1', title: 'تحليل وحيدات الحد', pages: '22–23', objectives: 'تحليل وحيدة الحد تحليلاً تاماً وإيجاد ق.م.أ.', summary: 'ق.م.أ هو حاصل ضرب العوامل الأولية المشتركة ذات الأس الأصغر.', guided: 'ق.م.أ لـ 12 أ ب² و 18 أ² ب هو 6 أ ب.', levels: {
+        l1: { q: 'أوجد ق.م.أ لـ 16 م ن² و 24 م² ن', hint: 'العدد 8 والمتغيرات بأقل أس', ans: '8 م ن' },
+        l2: { q: 'أوجد ق.م.أ لـ 14 س ص، 21 س² ص، 35 س ص²', hint: 'قاسم 14 و 21 و 35 هو 7', ans: '7 س ص' },
+        l3: { q: 'أكبر عامل مشترك بين مساحتين 36 س² ص و 24 س ص²', hint: 'ق.م.أ', ans: '12 س ص' },
+        l4: { q: 'ما ق.م.أ لـ 28 أ² ب و 42 أ ب²؟', hint: '14 أ ب', ans: '14 أ ب' },
+      }},
+      { id: '7-2', chapter: 7, code: '7-2', title: 'استعمال خاصية التوزيع', pages: '24–25', objectives: 'التحليل بإخراج ق.م.أ أو التجميع وحل المعادلات بخاصية الضرب الصفري.', summary: 'إذا كان أ ب = 0 فإن أ = 0 أو ب = 0.', guided: '3 س(س - 5) = 0 ⇐ س = 0 أو س = 5.', levels: {
+        l1: { q: 'حلل بإخراج ق.م.أ: 8 ص² - 12 ص', hint: '4 ص عامل مشترك', ans: '4 ص(2 ص - 3)' },
+        l2: { q: 'حلل بالتجميع: 2 م ن - 6 م + 5 ن - 15', hint: 'اجمع أول حدين وآخر حدين', ans: '(ن - 3)(2 م + 5)' },
+        l3: { q: 'حل المعادلة: 4 س² = 28 س', hint: '4 س(س - 7) = 0', ans: '{0 ، 7}' },
+        l4: { q: 'ما مجموعة حل (س - 3)(س - 4) = 0؟', hint: 'خاصية الضرب الصفري', ans: '{3 ، 4}' },
+      }},
+      { id: '7-3', chapter: 7, code: '7-3', title: 'المعادلات التربيعية: س² + ب س + جـ = 0', pages: '26–27', objectives: 'تحليل ثلاثيات الحدود وحل المعادلات التربيعية على الصورة القياسية.', summary: 'نبحث عن عددين م، ن حاصل ضربهما جـ ومجموعهما ب.', guided: 'س² - 4 س - 12 = 0 ⇐ (س - 6)(س + 2) = 0.', levels: {
+        l1: { q: 'حلل: س² + 7 س + 10', hint: 'عددان ضربهما 10 ومجموعهما 7', ans: '(س + 5)(س + 2)' },
+        l2: { q: 'حل المعادلة: س² + 5 س - 24 = 0', hint: '(س + 8)(س - 3) = 0', ans: '{-8 ، 3}' },
+        l3: { q: 'مستطيل مساحته 36 سم² وطوله يزيد عن عرضه بـ 5 سم. أوجد أبعاده', hint: '9 × 4 = 36', ans: 'الطول 9 سم، العرض 4 سم' },
+        l4: { q: 'إذا كان (س - 4) أحد عاملي س² + ب س - 28، فما قيمة ب؟', hint: 'العامل الآخر (س + 7)', ans: 'ب = 3' },
+      }},
+      { id: '7-4', chapter: 7, code: '7-4', title: 'المعادلات التربيعية: أ س² + ب س + جـ = 0', pages: '28–29', objectives: 'تحليل ثلاثيات الحدود عندما أ ≠ 1 وحل معادلاتها.', summary: 'نبحث عن عددين حاصل ضربهما أ × جـ ومجموعهما ب ثم نجزئ الحد الأوسط.', guided: '2 س² + 7 س + 3 = (2 س + 1)(س + 3).', levels: {
+        l1: { q: 'حلل: 2 س² + 5 س + 2', hint: '(2 س + 1)(س + 2)', ans: '(2 س + 1)(س + 2)' },
+        l2: { q: 'حلل بإخراج عامل مشترك أولاً: 4 س² + 14 س + 6', hint: '2(2 س² + 7 س + 3)', ans: '2(2 س + 1)(س + 3)' },
+        l3: { q: 'حل المعادلة: 2 س² - 5 س - 3 = 0', hint: '(2 س + 1)(س - 3) = 0', ans: '{-0.5 ، 3}' },
+        l4: { q: 'حل المعادلة: 3 س² - 8 س + 4 = 0', hint: '(3 س - 2)(س - 2) = 0', ans: '{2/3 ، 2}' },
+      }},
+      { id: '7-5', chapter: 7, code: '7-5', title: 'المعادلات التربيعية: الفرق بين مربعين', pages: '30–31', objectives: 'تحليل الفرق بين مربعين وحل المعادلات التربيعية المرتبطة.', summary: 'أ² - ب² = (أ + ب)(أ - ب). مجموع مربعين لا يُحلل في ح.', guided: 'س² - 25 = (س + 5)(س - 5).', levels: {
+        l1: { q: 'حلل: ك² - 36', hint: '(ك + 6)(ك - 6)', ans: '(ك + 6)(ك - 6)' },
+        l2: { q: 'حلل تحليلاً تاماً: س⁴ - 16', hint: 'حلل مرتين', ans: '(س² + 4)(س + 2)(س - 2)' },
+        l3: { q: 'منطقة مظللة بين مربع (3 س)² ومربع 5²', hint: '(3 س + 5)(3 س - 5)', ans: '(3 س + 5)(3 س - 5)' },
+        l4: { q: 'ما مجموعة حل 3 س² - 27 = 0؟', hint: 'س² = 9', ans: '{3 ، -3}' },
+      }},
+      { id: '7-6', chapter: 7, code: '7-6', title: 'المعادلات التربيعية: المربعات الكاملة', pages: '32–33', objectives: 'تمييز المربعات الكاملة وتحليلها وحل معادلاتها.', summary: 'أ² ± 2 أ ب + ب² = (أ ± ب)².', guided: 'س² + 6 س + 9 = (س + 3)².', levels: {
+        l1: { q: 'حلل: س² + 6 س + 9', hint: '(س + 3)²', ans: '(س + 3)²' },
+        l2: { q: 'حل المعادلة: س² - 12 س + 36 = 0', hint: '(س - 6)² = 0', ans: 'س = 6' },
+        l3: { q: 'مربع مساحته 16 س² + 40 س + 25. أوجد محيطه عند س = 2', hint: 'الضلع = 4 س + 5', ans: '52' },
+        l4: { q: 'ما قيمة جـ التي تجعل س² - 16 س + جـ مربعاً كاملاً؟', hint: '(16/2)²', ans: '64' },
+      }},
+      { id: '7-7', chapter: 7, code: '7-7', title: 'حل المعادلات التربيعية بيانياً', pages: '34–35', objectives: 'إيجاد جذور المعادلة التربيعية من المقاطع السينية وتقديرها.', summary: 'عدد الحلول: 2 إذا قطع محور س في نقطتين، 1 إذا مسه، 0 إذا لم يقطعه.', guided: 'الرأس (1 ، -4) والمقاطع السينية -1 و 3.', levels: {
+        l1: { q: 'عدد حلول معادلة يقطع منحناها محور س في -2 و 4', hint: 'نقطتا تقاطع', ans: 'حلان حقيقيان (2)' },
+        l2: { q: 'حل س² - 2 س - 3 = 0 بيانياً', hint: 'المقاطع السينية', ans: '{-1 ، 3}' },
+        l3: { q: 'د(2) = -3 و د(3) = 4. بين أي عددين يقع الجذر؟', hint: 'تغير الإشارة', ans: 'بين 2 و 3' },
+        l4: { q: 'رأس قطع مفتوح لأعلى هو (3 ، 5). كم حلاً حقيقياً؟', hint: 'فوق محور س', ans: 'صفر (لا يوجد حل حقيقي)' },
+      }},
+      { id: '7-8', chapter: 7, code: '7-8', title: 'حل المعادلات التربيعية بإكمال المربع', pages: '36–37', objectives: 'إكمال المربع وحل المعادلات التربيعية.', summary: 'نضيف (ب / 2)² إلى الطرفين بعد جعل أ = 1.', guided: 'إكمال س² + 12 س بإضافة 36.', levels: {
+        l1: { q: 'أكمل المربع: س² + 14 س + ...', hint: '(14/2)²', ans: '49' },
+        l2: { q: 'حل بإكمال المربع: س² + 10 س + 9 = 0', hint: '(س + 5)² = 16', ans: '{-1 ، -9}' },
+        l3: { q: 'حل مقرباً لجزء من عشرة: 2 س² - 8 س - 10 = 0', hint: 'اقسم على 2 أولاً', ans: 'س ≈ 5.0 أو س ≈ -1.0' },
+        l4: { q: 'في س² - 6 س = 7، ما العدد المضاف للطرفين؟', hint: '(-6/2)²', ans: '9' },
+      }},
+      { id: '7-9', chapter: 7, code: '7-9', title: 'تبسيط التعابير الجذرية', pages: '38–39', objectives: 'تبسيط الجذور التربيعية وإنطاق المقام.', summary: '√(أ ب) = √أ × √ب ، وإنطاق المقام بالتخلص من الجذر في المقام.', guided: '√72 = √(36×2) = 6√2.', levels: {
+        l1: { q: 'بسط: √36', hint: 'مربع كامل', ans: '6' },
+        l2: { q: 'بسط: √(48 س² ص⁴)', hint: 'استخرج المربعات الكاملة', ans: '4 |س| ص² √3' },
+        l3: { q: 'أنطق المقام باستعمال المرافق لـ 1 / (√3 - 1)', hint: 'اضرب في (√3 + 1)', ans: '(√3 + 1) / 2' },
+        l4: { q: 'أبسط صورة لـ √(45 س² ص⁴)', hint: '3 س ص² √5', ans: '3 س ص² √5' },
+      }},
+      { id: '7-10', chapter: 7, code: '7-10', title: 'العمليات على التعابير الجذرية', pages: '40–41', objectives: 'جمع وطرح وضرب التعابير الجذرية.', summary: 'نجمع/نطرح الجذور المتشابهة فقط بعد التبسيط.', guided: '4√3 + 7√3 - 2√3 = 9√3.', levels: {
+        l1: { q: 'بسط: 2√3 - 5√3 + 8√3', hint: 'اجمع المعاملات', ans: '5√3' },
+        l2: { q: 'بسط: 3√12 + 2√27', hint: '6√3 + 6√3', ans: '12√3' },
+        l3: { q: 'مستطيل أبعاده 2√3 و 3√3. أوجد مساحته', hint: 'اضرب الطول × العرض', ans: '18' },
+        l4: { q: 'ما قيمة 2√18 + 3√8؟', hint: '6√2 + 6√2', ans: '12√2' },
+      }},
+      // الفصل 8
+      { id: '8-1', chapter: 8, code: '8-1', title: 'المنصفات في المثلث', pages: '42–43', objectives: 'تطبيق نظريات الأعمدة المنصفة ومنصفات الزوايا.', summary: 'مركز الدائرة الخارجية يلتقي عنده الأعمدة المنصفة، ومركز الدائرة الداخلية عنده منصفات الزوايا.', guided: 'أي نقطة على منصف زاوية تبعد بعدين متساويين عن ضلعيها.', levels: {
+        l1: { q: 'تلتقي الأعمدة المنصفة في نقطة تُسمى ...', hint: 'الدائرة المحيطة', ans: 'مركز الدائرة الخارجية' },
+        l2: { q: 'ك مركز الدائرة الداخلية. 2س + 3 = 5س - 9. أوجد س', hint: '3س = 12', ans: 'س = 4' },
+        l3: { q: 'أين يقع مركز الدائرة الخارجية للمثلث القائم؟', hint: 'منتصف الوتر', ans: 'في منتصف الوتر' },
+        l4: { q: 'بعد النقطة ل عن س ص هو 7 سم، فما بعدها عن س ع؟', hint: 'تساوي البعد', ans: '7 سم' },
+      }},
+      { id: '8-2', chapter: 8, code: '8-2', title: 'القطع المتوسطة والارتفاعات في المثلث', pages: '44–45', objectives: 'تطبيق نظرية مركز المثلث (نسبة 2:1 من جهة الرأس).', summary: 'بعد المركز عن الرأس = 2/3 طول القطعة المتوسطة.', guided: 'إذا كان أ د = 18 سم فإن أ م = 12 سم و م د = 6 سم.', levels: {
+        l1: { q: 'قطعة متوسطة 24 سم. أوجد بعد المركز عن الرأس والقاعدة', hint: '16 و 8', ans: '16 سم و 8 سم' },
+        l2: { q: 'س ل = 15 سم و س ك = 3س - 2. أوجد س', hint: '3س - 2 = 10', ans: 'س = 4' },
+        l3: { q: 'مركز مثلث رؤوسه (1،2)، (5،8)، (6،2)', hint: 'متوسط الإحداثيات', ans: '(4 ، 4)' },
+        l4: { q: 'م د = 5 سم، فما طول أ م؟', hint: 'ضعف م د', ans: '10 سم' },
+      }},
+      { id: '8-3', chapter: 8, code: '8-3', title: 'المتباينات في مثلث', pages: '46–47', objectives: 'ترتيب زوايا وأضلاع المثلث وتطبيق الزاوية الخارجية.', summary: 'الضلع الأطول يقابل الزاوية الكبرى والعكس.', guided: 'الزاوية الخارجية أكبر من أي زاوية داخلية بعيدة.', levels: {
+        l1: { q: 'زوايا مثلث 80°، 55°، 45°. حدد أطول وأقصر ضلع', hint: 'حسب الزوايا المقابلة', ans: 'الأطول يقابل 80° والأقصر يقابل 45°' },
+        l2: { q: 'مثلث قائم في ب، ق∠أ = 3س+10، ق∠جـ = 2س+30. رتب الأضلاع', hint: 'س = 10', ans: 'أب < ب جـ < أ جـ' },
+        l3: { q: 'لماذا الوتر أطول أضلاع المثلث القائم؟', hint: 'يقابل 90° وهي الأكبر', ans: 'لأنه يقابل الزاوية القائمة (90°) وهي الكبرى' },
+        l4: { q: 'إذا كان د هـ > هـ و > د و، فما ترتيب الزوايا؟', hint: 'عكس ترتيب الأضلاع', ans: 'ق∠و > ق∠د > ق∠هـ' },
+      }},
+      { id: '8-4', chapter: 8, code: '8-4', title: 'متباينة المثلث', pages: '48–49', objectives: 'التحقق من إمكانية تكوين مثلث وإيجاد مدى الضلع الثالث.', summary: '|أ - ب| < س < أ + ب.', guided: 'لـ 6 و 9: المدى 3 < س < 15.', levels: {
+        l1: { q: 'أي مجموعة تصلح لمثلث: (3،4،8) أم (6،8،12) أم (5،5،10)؟', hint: 'مجموع أصغر ضلعين > الثالث', ans: '(6 ، 8 ، 12)' },
+        l2: { q: 'مثلث متطابق الضلعين ضلعاه 4 و 9. ما الضلع الثالث؟', hint: '4+4 ليس أكبر من 9', ans: '9 سم' },
+        l3: { q: 'مثلث محيطه 20 سم بأطوال صحيحة. اكتب مثالين', hint: 'مثلاً (6،7،7) و (5،7،8)', ans: '(6،7،7) و (5،7،8)' },
+        l4: { q: 'ضلعان 5 و 11. أي قيمة لا تصلح للضلع الثالث؟ (7، 10، 15، 16)', hint: 'أقل من 16', ans: '16 سم' },
+      }},
+      // الفصل 9
+      { id: '9-1', chapter: 9, code: '9-1', title: 'زوايا المضلع', pages: '50–51', objectives: 'إيجاد مجموع الزوايا الداخلية (ن - 2)×180° والخارجية 360°.', summary: 'مجموع الخارجية لأي مضلع محدب = 360°.', guided: 'مجموع زوايا الثماني = 6 × 180° = 1080°.', levels: {
+        l1: { q: 'مجموع زوايا الخماسي وقياس زاويته المنتظمة', hint: '540° و 108°', ans: '540° ، 108°' },
+        l2: { q: 'زوايا رباعي س، 2س، 3س، 4س. أوجد أكبر زاوية', hint: '10س = 360°', ans: '144°' },
+        l3: { q: 'مضلع منتظم زاويته الداخلية 150°. كم عدد أضلاعه؟', hint: 'الخارجية 30°', ans: '12 ضلعاً' },
+        l4: { q: 'قياس الزاوية الخارجية لتساعي منتظم', hint: '360 / 9', ans: '40°' },
+      }},
+      { id: '9-2', chapter: 9, code: '9-2', title: 'متوازي الأضلاع', pages: '52–53', objectives: 'تطبيق خصائص متوازي الأضلاع للأضلاع والزوايا والأقطار.', summary: 'كل ضلعين متقابلين متطابقان، والزوايا المتحالفة متكاملة، والقطران ينصف كل منهما الآخر.', guided: 'الزاويتان المتقابلتان متطابقتان.', levels: {
+        l1: { q: 'في س ص ع ل، ق∠ع = 70°. أوجد ق∠س و ق∠ص', hint: 'متقابلة ومتحالفة', ans: '70° ، 110°' },
+        l2: { q: 'أ م = 2 ص + 5 ، م جـ = 4 ص - 3. أوجد أ جـ', hint: 'ص = 4 ⇐ أ م = 13', ans: '26' },
+        l3: { q: 'نقطة تقاطع قطري متوازي أضلاع رؤوسه (2،5)، (6،5)، (4،1)، (0،1)', hint: 'منتصف القطر', ans: '(3 ، 3)' },
+        l4: { q: 'إذا كانت إحدى زواياه قائمة، فما قياس الثلاث الأخرى؟', hint: 'مستطيل', ans: '90° لكل منها' },
+      }},
+      { id: '9-3', chapter: 9, code: '9-3', title: 'شروط متوازي الأضلاع', pages: '54–55', objectives: 'تحديد متى يكون الشكل الرباعي متوازي أضلاع.', summary: 'الشروط الخمسة المعتمدة تشمل تطابق/توازي الأضلاع أو تنصيف القطرين.', guided: 'تطابق الزوايا المتقابلة شرط كافٍ.', levels: {
+        l1: { q: 'زوايا رباعي 110°، 70°، 110°، 70°. هل هو متوازي أضلاع؟', hint: 'نعم، كل متقابلتين متطابقتان', ans: 'نعم' },
+        l2: { q: 'زاويتان متقابلتان 6س - 10 و 4س + 20. أوجد س', hint: '2س = 30', ans: 'س = 15' },
+        l3: { q: 'هل تطابق ضلعين وتوازي الآخرين يكفي؟ مثال مضاد', hint: 'شبه المنحرف متطابق الساقين', ans: 'لا، شبه المنحرف المتطابق الساقين مثال مضاد' },
+        l4: { q: 'أي مما يأتي ليس كافياً؟', hint: 'تطابق القطرين فقط', ans: 'تطابق القطرين' },
+      }},
+      { id: '9-4', chapter: 9, code: '9-4', title: 'المستطيل', pages: '56–57', objectives: 'تطبيق خصائص المستطيل وتطابق قطريه.', summary: 'زواياه الأربع قوائم وقطراه متطابقان وينصف كل منهما الآخر.', guided: 'أ جـ = ب د.', levels: {
+        l1: { q: 'قطر مستطيل 8 سم. أوجد القطر الآخر ونصف القطر', hint: '8 سم و 4 سم', ans: '8 سم ، 4 سم' },
+        l2: { q: 'ق∠د أ جـ = 2س + 4 ، ق∠ب أ جـ = 3س + 6. أوجد س', hint: 'مجموعهما 90°', ans: 'س = 16' },
+        l3: { q: 'مستطيل 8 سم × 6 سم. أوجد طول قطره بفيثاغورس', hint: '√(64 + 36)', ans: '10 سم' },
+        l4: { q: 'أ م = 3س - 1 ، ب د = 10. أوجد س', hint: 'أ م = 5', ans: 'س = 2' },
+      }},
+      { id: '9-5', chapter: 9, code: '9-5', title: 'المعين والمربع', pages: '58–59', objectives: 'تطبيق خصائص المعين والمربع.', summary: 'قطرا المعين متعامدان، والمربع يجمع خصائص المستطيل والمعين.', guided: 'محيط المعين = 4 × طول الضلع.', levels: {
+        l1: { q: 'أكمل: قطرا المعين ... بينما قطرا المربع ...', hint: 'متعامدان / متعامدان ومتطابقان', ans: 'متعامدان / متعامدان ومتطابقان' },
+        l2: { q: 'معين قطراه 12 سم و 16 سم. أوجد طول ضلعه ومحيطه', hint: 'فيثاغورس على 6 و 8', ans: 'الضلع 10 سم، المحيط 40 سم' },
+        l3: { q: 'في مربع: 5س + 10 = 90 و 2ص + 20 = 90', hint: 'س = 16 ، ص = 35', ans: 'س = 16 ، ص = 35' },
+        l4: { q: 'الزاوية بين ضلع المربع وقطره', hint: 'ينصف الزاوية القائمة', ans: '45°' },
+      }},
+      { id: '9-6', chapter: 9, code: '9-6', title: 'شبه المنحرف والطائرة الورقية', pages: '60–61', objectives: 'إيجاد طول القطعة المتوسطة وخصائص الطائرة الورقية.', summary: 'القطعة المتوسطة = (ق₁ + ق₂) / 2.', guided: 'في الطائرة الورقية قطراها متعامدان.', levels: {
+        l1: { q: 'شبه منحرف متطابق الساقين زاويته 115°. أوجد الثلاث الأخرى', hint: '115°، 65°، 65°', ans: '115° ، 65° ، 65°' },
+        l2: { q: 'القطعة المتوسطة 18 سم وإحدى القاعدتين 12 سم. أوجد الأخرى', hint: '36 - 12', ans: '24 سم' },
+        l3: { q: 'القاعدتان س+3 و 3س-1، المتوسطة 15. أوجد س', hint: '4س + 2 = 30', ans: 'س = 7' },
+        l4: { q: 'قطراه متعامدان وغير متناصفين؟', hint: 'الطائرة الورقية', ans: 'الطائرة الورقية' },
+      }},
+      { id: '9-7', chapter: 9, code: '9-7', title: 'المثلثات المتشابهة', pages: '62–63', objectives: 'حالات التشابه (AA, SSS, SAS) وتناسب الأضلاع.', summary: 'نسبة المحيطين = معامل التشابه.', guided: 'تشابه بزاويتين يكفي.', levels: {
+        l1: { q: '△أ ب جـ ~ △د هـ و ، ق∠أ = 45°، ق∠هـ = 65°. أوجد ق∠جـ و ق∠و', hint: 'مجموع الزوايا 180°', ans: '70° ، 70°' },
+        l2: { q: 'أضلاع (4،6،8) و (6،9،12). هل يتشابهان؟ معامل التشابه؟', hint: 'النسبة 2/3', ans: 'نعم، معامل التشابه 2/3' },
+        l3: { q: 'ظل مئذنة 15 م، وظل طالب 1.6 م هو 1.2 م. أوجد الارتفاع', hint: '15 × (1.6/1.2)', ans: '20 م' },
+        l4: { q: 'محيط △أ ب جـ = 27 سم، معامل التشابه 2/3. محيط △س ص ع؟', hint: '27 × 2/3', ans: '18 سم' },
+      }},
+      { id: '9-8', chapter: 9, code: '9-8', title: 'المستقيمات المتوازية والأجزاء المتناسبة', pages: '64–65', objectives: 'نظرية التناسب والقطعة المنصفة في المثلث.', summary: 'القطعة المنصفة توازي الضلع الثالث وتساوي نصفه.', guided: 'تناسب الأجزاء المتناظرة.', levels: {
+        l1: { q: 'د هـ قطعة منصفة، أ جـ = 36 سم. أوجد د هـ', hint: 'نصف 36', ans: '18 سم' },
+        l2: { q: 'أجزاء قاطع 5 و 8، والثاني 10 و س. أوجد س', hint: '5/8 = 10/س', ans: 'س = 16' },
+        l3: { q: 'محيط مثلث القطع المنصفة لمثلث أضلاعه 10، 14، 18', hint: 'نصف المحيط الكبير', ans: '21 سم' },
+        l4: { q: 'س ل = 3 ، ل ص = 6 ، س م = 4. ما طول س ع كاملاً؟', hint: 'س م / س ع = 3/9', ans: '12' },
+      }},
+      { id: '9-9', chapter: 9, code: '9-9', title: 'أجزاء المثلثات المتشابهة', pages: '66–67', objectives: 'تناسب الارتفاعات والقطع المتوسطة ومنصفات الزوايا.', summary: 'نسبة القطع المتناظرة = نسبة الضلعين المتناظرين.', guided: 'منصف الزاوية يقسم الضلع المقابل بنسبة الضلعين.', levels: {
+        l1: { q: 'نسبة التشابه 3:5، قطعة متوسطة في الصغير 6 سم. أوجد المناظرة', hint: '6 × 5/3', ans: '10 سم' },
+        l2: { q: 'في △س ص ع، س ص = 12، س ع = 18، ص ع = 15. أوجد ص ل', hint: '12/18 = ص ل / (15 - ص ل)', ans: '6' },
+        l3: { q: 'محيطان 24 و 36، ارتفاع الكبير 9. أوجد ارتفاع الصغير', hint: '9 × 24/36', ans: '6 سم' },
+        l4: { q: 'أ ب = 8 ، أ جـ = 12 ، ب د = س ، د جـ = 6. أوجد س', hint: '8/12 = س/6', ans: 'س = 4' },
+      }},
+    ];
+
+    const ASSESSMENT_TOOLS = [
+      { id: 'diag', name: 'الاختبار التشخيصي القبلي', max: 20 },
+      { id: 'q1', name: 'التطبيق القصير (1) - الفصل 6', max: 10 },
+      { id: 'q2', name: 'التطبيق القصير (2) - الفصل 7', max: 10 },
+      { id: 'mid', name: 'اختبار منتصف الفصل الدراسي الثاني', max: 20 },
+      { id: 'q3', name: 'التطبيق القصير (3) - الفصل 8', max: 10 },
+      { id: 'q4', name: 'التطبيق القصير (4) - الفصل 9', max: 10 },
+      { id: 'proj', name: 'المشروع / الأنشطة الصفية واللاصفية', max: 10 },
+      { id: 'mock', name: 'الاختبار التجريبي للاستعداد للامتحان الوطني', max: 20 },
+    ];
+
+    const QUIZ_QUESTIONS = [
+{ id: 9, ch: 'وطنية 2023', q: 'ما درجة كثيرة الحدود: 2 س³ + 9 س ص⁵ - 27؟', opts: ['2', '3', '5', '6'], ans: 3, exp: 'أعلى درجة حد هي 1 + 5 = 6.' },
+      { id: 10, ch: 'وطنية 2023', q: 'ما مجموع قياسات الزوايا الخارجية للشكل السباعي؟', opts: ['360°', '540°', '900°', '1260°'], ans: 0, exp: 'مجموع قياسات الزوايا الخارجية لأي مضلع محدب يساوي 360°.' },
+      { id: 11, ch: 'وطنية 2023', q: 'ما العامل المشترك الأكبر (ع.م.أ) لوحيدتي الحد: 10 س² ع³ ، 25 س³ ع؟', opts: ['5 س² ع', '5 س⁵ ع⁴', '250 س² ع', '250 س⁵ ع⁴'], ans: 0, exp: 'قاسم 10 و25 هو 5، وأقل أس لـ س هو 2، وأقل أس لـ ع هو 1.' },
+      { id: 12, ch: 'وطنية 2023', q: 'أي من المعادلات الآتية لها حلان حقيقيان؟', opts: ['س² - س - 6 = 0', 'س² - 4س + 4 = 0', 'س² + 2س + 3 = 0', 'س² + 6س + 9 = 0'], ans: 0, exp: 'المميز ب² - 4أجـ لـ س² - س - 6 = 0 يساوي 1 + 24 = 25 > 0.' },
+      { id: 13, ch: 'وطنية 2024', q: 'ما درجة كثيرة الحدود: 6 - ص⁴ + س³ ص² + ص³؟', opts: ['2', '3', '4', '5'], ans: 3, exp: 'الحد س³ ص² درجته 3 + 2 = 5 وهي الأعلى.' },
+      { id: 14, ch: 'وطنية 2024', q: 'أي من المعادلات الآتية تعتبر معادلة خطية؟', opts: ['س ص = 3', 'ص = س² - 3', 'ص = س - 3', 'ص² = س - 3'], ans: 2, exp: 'المعادلة ص = س - 3 من الدرجة الأولى في متغيرين.' },
+      { id: 15, ch: 'وطنية 2024', q: 'في تجربة إلقاء 3 قطع نقود متمايزة، ما احتمال ظهور صورة على جميع الأوجه؟', opts: ['1/8', '1/3', '3/8', '1/2'], ans: 0, exp: 'عدد النواتج الممكنة 2³ = 8، وحالة واحدة فقط جميعها صور.' },
+      { id: 16, ch: 'وطنية 2024', q: 'ما قيمة ر التي تجعل المستقيم المار بالنقطتين (4، 6)، (ر، 2) يوازي محور الصادات؟', opts: ['-6', '-4', '4', '6'], ans: 2, exp: 'المستقيم الموازي لمحور الصادات له الإحداثي السيني نفسه، إذن ر = 4.' },
+      { id: 1, ch: 'الفصل 6', q: 'ما ناتج ضرب (2 س²)(3 س⁴)؟', opts: ['5 س⁶', '6 س⁶', '6 س⁸', '5 س⁸'], ans: 1, exp: 'نضرب المعاملات (2×3=6) ونجمع الأسس (2+4=6).' },
+      { id: 2, ch: 'الفصل 6', q: 'ما قيمة (5 أ² ب³)⁰؟', opts: ['0', '5', '1', 'أ² ب³'], ans: 2, exp: 'أي مقدار غير صفري مرفوع للأس صفر يساوي 1.' },
+      { id: 3, ch: 'الفصل 7', q: 'تحليل س² - 25 تحليلاً تاماً هو:', opts: ['(س - 5)²', '(س + 5)(س - 5)', '(س + 25)(س - 1)', 'أولي'], ans: 1, exp: 'فرق بين مربعين: (س + 5)(س - 5).' },
+      { id: 4, ch: 'الفصل 7', q: 'ما قيمة جـ التي تجعل س² - 16 س + جـ مربعاً كاملاً؟', opts: ['8', '16', '64', '256'], ans: 2, exp: '(-16 ÷ 2)² = (-8)² = 64.' },
+      { id: 5, ch: 'الفصل 8', q: 'إذا كان طولا ضلعين في مثلث 5 سم و 11 سم، فأي طول لا يصلح للضلع الثالث؟', opts: ['7 سم', '10 سم', '15 سم', '16 سم'], ans: 3, exp: 'يجب أن يكون الضلع الثالث أقل من 5 + 11 = 16 سم.' },
+      { id: 6, ch: 'الفصل 9', q: 'مجموع قياسات الزوايا الخارجية لأي مضلع محدب يساوي:', opts: ['180°', '360°', '540°', '720°'], ans: 1, exp: 'مجموع الزوايا الخارجية لأي مضلع محدب دائماً 360°.' },
+      { id: 7, ch: 'الفصل 9', q: 'إذا كان △أ ب جـ ~ △د هـ و بمعامل تشابه 2/3 ومحيط الأول 27 سم، فمحيط الثاني:', opts: ['9 سم', '18 سم', '40.5 سم', '12 سم'], ans: 1, exp: '27 × (2/3) = 18 سم.' },
+    ];
+
+    const CLASS_ROSTERS = {
+      '3ع1': [
+        [1,'إبراهيم خليل ابراهيم حسن','120259362'],[2,'أحمد عبدالامير مهدي حسن','120380757'],[3,'أحمد محمد عبدالامير الحصار','121129810'],[4,'ادم احمد عبدالنبي ال رضي','120102455'],[5,'السيد حسين شبر ابراهيم هاشم','120610019'],[6,'السيد حيدر محمد سعيد هاشم','120905396'],[7,'السيد عباس نور محمود شرف','120704110'],[8,'السيد علي جلال حيدر علوي','120140802'],[9,'السيد مجتبى السيدجواد مهدي يوسف','120236966'],[10,'السيد محمد عدنان ابراهيم هاشم','121016498'],[11,'السيد محمد ماجد حسن احمد','120900297'],[12,'السيدهاشم السيدعدنان ابراهيم محمد','120814633'],[13,'باسم احمد عبدالرسول الصالح','121006158'],[14,'باسم علي مكي طريف','120614650'],[15,'جعفر مهدي عبدالله ناصر','120292351'],[16,'حسن علي يعقوب محمد الكليب','121130240'],[17,'حسن محمد عبدالحسين رضي','121126960'],[18,'حسن محمود عباس نويصر','120184630'],[19,'حسين عصام عبدالكريم ابراهيم','120507340'],[20,'رضا حسن علي عنان','120594021'],[21,'عبدالله قاسم فاضل عبدالنبي','120134527'],[22,'علي ابراهيم جعفر العرادي','120539683'],[23,'علي يوسف كاظم القلاف','120703068'],[24,'عمار محمد حسن علي يوسف','120810913'],[25,'قاسم حسن علي علي','120556324'],[26,'قاسم علي سلمان حسن','121210073'],[27,'ليث علي خليل الحايكي','120431866'],[28,'محمد حسن يوسف مهدي','120808935'],[29,'محمد حسين عبدالحسين هلال','120302098'],[30,'محمد حسين ناصر حسن','120590875'],[31,'محمد عبدالنبي سلمان جديد','111219574'],[32,'محمد عبدالعلي محمد سلمان','120544245'],[33,'محمد كريم صالح الحواج','120332868'],[34,'محمدرضا اسامه عبدالجليل الجشي','121005984'],[35,'يوسف صالح شوقي البناء','120612569']
+      ],
+      '3ع2': [
+        [1,'السيد فاضل عباس علوي العلوي','121108023'],[2,'السيدفراس السيدحسين مهدي شرف','120906872'],[3,'السيدمهدي حسن مصطفى علوي','120912392'],[4,'بدر فيصل علي مدن','121019616'],[5,'جاسم محمد حبيب غريب','120902508'],[6,'جاسم محمد عبدالحسين علي','120108526'],[7,'جعفر منير ميرزا مشيمع','120704641'],[8,'جواد ثابت جواد شاهين','120607921'],[9,'حبيب حمزه احمد المقابي','111207495'],[10,'حبيب فيصل احمد درويش','120458985'],[11,'حسن حسين خميس خميس','121124703'],[12,'حسن عبدالستار غلوم حسين','120245701'],[13,'حسن علي عبدالله عباس','120612186'],[14,'حسين السيدعلي شرف محفوظ','121125874'],[15,'حسين سمير عبدالحسين هلال','120149320'],[16,'حسين صادق حبيب ال ربيع','120912481'],[17,'حسين صادق حسن حسن','121205274'],[18,'حسين عبدالرضا عبدالله السابوري','111165490'],[19,'رضا علي عبدالله اسماعيل','120600897'],[20,'عبدالله علي حسن الرمل','120711842'],[21,'علي حسين محمد الحداد','121012565'],[22,'علي سعيد محمد المشخص','121107930'],[23,'قاسم عبدالوهاب محمد علي ابراهيم','111270235'],[24,'مجتبى عقيل خميس صالح','120907046'],[25,'محمد حسن علي خميس','121215091'],[26,'محمد حسين علي الطراح','120385341'],[27,'محمد مهدي علي خلف','120815206'],[28,'محمود عبدالله ابراهيم مهدي','120803402'],[29,'مقتدى عبدالجبار ميرزا اسماعيل','120711362'],[30,'مهدي مكي ملا حسن زين الدين','120911353'],[31,'هادي علي عبدالكريم ابراهيم','120907933'],[32,'يوسف احمد عبدالكريم السقاي','121014673']
+      ],
+      '3ع3': [
+        [1,'أحمد ابراهيم علي زويد','121006638'],[2,'ادم حسين عبدالله مال الله','120404419'],[3,'حسن صادق حبيب ال ربيع','120912457'],[4,'حسن عبدالعلي سعيد الغنامي','111289440'],[5,'حسن علي حسن منصور حسن','120705923'],[6,'حسين حبيب خميس خميس','121122859'],[7,'حسين صادق اسماعيل حبيب','121102955'],[8,'حسين محمود عبدالكريم القلاف','121129047'],[9,'سجاد عون فؤاد المذوب','120197405'],[10,'سجاد فاضل عباس السابودي','120801086'],[11,'عباس يونس عبدالله محمد','121008169'],[12,'عبدالرحمن محمد فكري ابراهيم','120308380'],[13,'عبدالرضا عبدالمحسن احمد احمد','120713101'],[14,'علي احمد محمد العلواني','121104567'],[15,'علي جواد ملا عبدالعزيز مشيمع','121103668'],[16,'علي حسن احمد الجني','120449226'],[17,'علي حسين سلمان راشد علي','120575809'],[18,'علي فهد علي السميع','121013081'],[19,'علي محمد سلمان حسن','120315238'],[20,'قاسم سعيد جاسم الاسكافي','121123472'],[21,'مؤتمن فاضل عباس كاظم','120800284'],[22,'محمد ناصر عبدالله محمد','120375001'],[23,'مصطفى جعفر موسى خميس','121200590'],[24,'منتظر عادل عبدالشهيد الاسكافي','111293618'],[25,'مهدي هيثم مهدي شمطوط','120607930'],[26,'هادي ميرزا عبدالامير الحصار','111265304'],[27,'ياسر احمد عبدالنبي قاسم','121123847'],[28,'يوسف احمد معتوق مطر','120812851'],[29,'يوسف عباس حسين عبدالله','121120759'],[30,'يوسف عبدالمجيد احمد عبدالحسين','120913461'],[31,'يوسف علي احمد علي','120372819']
+      ],
+      '3ع4': [
+        [1,'إبراهيم عبدالله ابراهيم الجبل','120609452'],[2,'أحمد محسن عبدالنبي محمد','120814692'],[3,'السيد حيدر علي فردان شرف','120268426'],[4,'السيد قاسم مؤنس ابراهيم هاشم','120906848'],[5,'جعفر عادل عبدعلي الشعله','120816504'],[6,'حسين محمد عبدالجليل كاظم','120607158'],[7,'حيدر زهير حميد السباع','120272067'],[8,'حيدر عقيل حسن الشيخ علي','120546191'],[9,'رضا حبيب سلمان علي','121008134'],[10,'سلمان علاء عيسى السهلاوي','121015602'],[11,'سيدمهدي علوي السيدابراهيم شرف','120326744'],[12,'صادق احمد عبدالله صالح','121002470'],[13,'صادق اسماعيل علي حسن','120918897'],[14,'طارق علي خليل الحايكي','120907577'],[15,'عباس نزار هاشم شبر','121109518'],[16,'عبدالله محمود عبدالله الشهابي','120800756'],[17,'عبدالله محمود عبدالنبي حسين','120186357'],[18,'عبدالله ميرزا صالح الحواج','120611627'],[19,'علي أكبر محمد ابراهيم المبشر','120382296'],[20,'علي جلال علي احمد','120909707'],[21,'علي حسين جعفر مال الله','120816415'],[22,'علي حسين علي خميس','120459337'],[23,'علي عبدالرضا عبدالحسين امليح','120150565'],[24,'علي عبدالله علي علي','121122948'],[25,'مجتبى علي حسن يوسف','120701880'],[26,'محسن عبدالواحد خميس جاسم','120389908'],[27,'محمد صلاح ميرزا احمد','120289113'],[28,'منتظر جعفر جواد حسن','121002446'],[29,'مهدي جعفر مهدي فردان','121022048'],[30,'يوسف احمد عبدالله السابوري','121002390'],[31,'يوسف باسل عبدالجبار عبدالنبي','121132994']
+      ]
+    };
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    function buildDefaultState() {
+      const grades = {};
+      Object.entries(CLASS_ROSTERS).forEach(([cls, students]) => {
+        grades[cls] = {};
+        students.forEach(([serial, name, id]) => {
+          grades[cls][id] = {
+            diag: 0, q1: 0, q2: 0, q3: 0, q4: 0, mid: 0, proj: 0, mock: 0,
+            hw: true, beh: 'ملتزم'
+          };
+        });
+      });
+
+      const weekly = Array.from({ length: 14 }, (_, i) => ({
+        week: i + 1,
+        date: `2027-0${Math.min(5, 2 + Math.floor(i / 4))}-${String(((i * 7) % 28) + 1).padStart(2, '0')}`,
+        lessons: '',
+        rating: 'ممتاز',
+        parentSigned: false
+      }));
+
+      return {
+        completedLessons: {},
+        activeChapterFilter: 'all',
+        activeLessonId: '6-1',
+        activeClass: '3ع1',
+        grades,
+        badges: {
+          6: { mastery: true, activity: true },
+          7: { mastery: false, activity: false },
+          8: { mastery: false, activity: false },
+          9: { mastery: false, activity: false },
+        },
+        weekly,
+        comms: [
+          { date: '2027-02-14', student: '3ع1 - إبراهيم خليل ابراهيم حسن', note: 'بداية موفقة ومنضبطة في الفصل السادس، يُرجى متابعة الواجبات.' }
+        ],
+        quizAnswers: {},
+        quizSubmitted: false,
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return buildDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...buildDefaultState(), ...parsed };
+      } catch (e) {
+        return buildDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('تعذر حفظ البيانات في المتصفح', '⚠️');
+      }
+    }
+
+    function showToast(msg, icon = '✦') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & DRAWER
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('bg-indigo-800', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-indigo-200', !active);
+      });
+
+      closeDrawer();
+      renderAll();
+    }
+
+    function openDrawer() {
+      document.getElementById('sidebar').classList.remove('translate-x-full');
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+    }
+    function closeDrawer() {
+      document.getElementById('sidebar').classList.add('translate-x-full');
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4. RENDERERS
+    // =========================================================================
+    function getProgressStats() {
+      const total = LESSONS.length;
+      const done = LESSONS.filter(l => !!state.completedLessons[l.id]).length;
+      return { done, total, pct: Math.round((done / total) * 100) };
+    }
+
+    function renderProgress() {
+      const { done, total, pct } = getProgressStats();
+      document.getElementById('sidebarProgressText').textContent = `${done}/${total} (${pct}%)`;
+      document.getElementById('sidebarProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderOverview() {
+      const grid = document.getElementById('overviewChaptersGrid');
+      grid.innerHTML = CHAPTERS.map(ch => {
+        const chLessons = LESSONS.filter(l => l.chapter === ch.id);
+        const done = chLessons.filter(l => !!state.completedLessons[l.id]).length;
+        const pct = Math.round((done / chLessons.length) * 100);
+        return `
+          <button type="button" onclick="state.activeChapterFilter='${ch.id}'; state.activeLessonId='${chLessons[0].id}'; saveState(); switchTab('curriculum');"
+            class="text-right rounded-2xl bg-white border border-slate-200 p-5 shadow-sm hover:border-indigo-400 transition space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-gradient-to-l ${ch.color} text-white text-xs font-bold">${ch.badge}</span>
+              <span class="text-xs font-extrabold text-slate-600">${done} / ${chLessons.length} دروس</span>
+            </div>
+            <div class="text-base font-extrabold text-indigo-950">${ch.title}</div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full bg-gradient-to-l ${ch.color} transition-all" style="width:${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCurriculum() {
+      const filterBar = document.getElementById('chapterFilterBar');
+      const filters = [{ id: 'all', label: 'الكل (26)' }, ...CHAPTERS.map(c => ({ id: String(c.id), label: `الفصل ${c.id}` }))];
+      filterBar.innerHTML = filters.map(f => {
+        const active = state.activeChapterFilter === f.id;
+        return `<button type="button" onclick="state.activeChapterFilter='${f.id}'; saveState(); renderCurriculum();" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${active ? 'bg-indigo-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${f.label}</button>`;
+      }).join('');
+
+      const list = state.activeChapterFilter === 'all'
+        ? LESSONS
+        : LESSONS.filter(l => String(l.chapter) === state.activeChapterFilter);
+
+      if (!list.some(l => l.id === state.activeLessonId) && list.length) {
+        state.activeLessonId = list[0].id;
+      }
+
+      const sidebarList = document.getElementById('lessonsSidebarList');
+      sidebarList.innerHTML = list.map(l => {
+        const active = l.id === state.activeLessonId;
+        const done = !!state.completedLessons[l.id];
+        return `
+          <button type="button" onclick="state.activeLessonId='${l.id}'; saveState(); renderCurriculum();"
+            class="w-full text-right rounded-2xl p-3.5 border transition flex items-center justify-between gap-2 ${active ? 'bg-indigo-900 text-white border-indigo-900 shadow' : 'bg-white text-slate-800 border-slate-200 hover:border-indigo-300'}">
+            <div>
+              <div class="text-xs font-bold ${active ? 'text-amber-300' : 'text-teal-700'}">درس (${l.code}) • صـ ${l.pages}</div>
+              <div class="text-sm font-extrabold mt-0.5">${l.title}</div>
+            </div>
+            <span class="text-base">${done ? '✅' : '⬜'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const lesson = LESSONS.find(l => l.id === state.activeLessonId) || LESSONS[0];
+      const ch = CHAPTERS.find(c => c.id === lesson.chapter);
+      const done = !!state.completedLessons[lesson.id];
+
+      const levelMeta = [
+        { key: 'l1', title: 'المستوى الأول: أنت تشارك (تطبيق مباشر)', badge: 'bg-sky-100 text-sky-900' },
+        { key: 'l2', title: 'المستوى الثاني: أنت تتقدم (تطبيق متوسط)', badge: 'bg-teal-100 text-teal-900' },
+        { key: 'l3', title: 'المستوى الثالث: أنت تسعى للتميز (مهارات عليا)', badge: 'bg-amber-100 text-amber-900' },
+        { key: 'l4', title: 'المستوى الرابع: انطلق للقمة (امتحانات وطنية)', badge: 'bg-purple-100 text-purple-900' },
+      ];
+
+      document.getElementById('lessonDetailPanel').innerHTML = `
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <div class="text-xs font-bold text-indigo-700">${ch.title} • صفحات المذكرة ${lesson.pages}</div>
+              <h3 class="text-2xl font-black text-indigo-950 mt-1">الدرس (${lesson.code}): ${lesson.title}</h3>
+            </div>
+            <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-teal-50 border border-teal-200 text-teal-900 font-extrabold text-sm cursor-pointer select-none">
+              <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleLessonDone('${lesson.id}', this.checked)" class="w-4 h-4 accent-teal-600" />
+              <span>إنجاز الدرس</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4">
+              <div class="text-xs font-black text-indigo-900 mb-1">أهداف الدرس</div>
+              <p class="text-sm text-slate-700 leading-relaxed">${lesson.objectives}</p>
+            </div>
+            <div class="rounded-2xl bg-teal-50/70 border border-teal-100 p-4">
+              <div class="text-xs font-black text-teal-900 mb-1">ملخص المفاهيم والقوانين</div>
+              <p class="text-sm text-slate-700 leading-relaxed math-pill">${lesson.summary}</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-black text-slate-800 mb-1">تدريب صفي موجه (بديل الدفتر)</div>
+            <p class="text-sm font-semibold text-slate-700 math-pill">${lesson.guided}</p>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="text-base font-black text-indigo-950">الأنشطة المتمايزة — اختر التحدي المناسب</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${levelMeta.map(m => {
+                const item = lesson.levels[m.key];
+                const ansId = `ans-${lesson.id}-${m.key}`;
+                const hintId = `hint-${lesson.id}-${m.key}`;
+                return `
+                  <div class="rounded-2xl border border-slate-200 p-4 space-y-2.5 bg-white">
+                    <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold ${m.badge}">${m.title}</span>
+                    <p class="text-sm font-bold text-slate-800 math-pill">${item.q}</p>
+                    <div class="flex gap-2">
+                      <button type="button" onclick="document.getElementById('${hintId}').classList.toggle('hidden')" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">تلميح</button>
+                      <button type="button" onclick="document.getElementById('${ansId}').classList.toggle('hidden')" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-800 text-xs font-bold hover:bg-indigo-100">الإجابة النموذجية</button>
+                    </div>
+                    <p id="${hintId}" class="hidden text-xs text-amber-800 bg-amber-50 p-2 rounded-xl">تلميح: ${item.hint}</p>
+                    <p id="${ansId}" class="hidden text-xs font-bold text-teal-900 bg-teal-50 p-2 rounded-xl math-pill">الإجابة: ${item.ans}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleLessonDone(id, checked) {
+      state.completedLessons[id] = checked;
+      saveState();
+      renderProgress();
+      renderOverview();
+      showToast(checked ? 'تم تسجيل إنجاز الدرس' : 'تم إلغاء إنجاز الدرس');
+    }
+
+    function renderAssessments() {
+      document.getElementById('assessmentToolsGrid').innerHTML = ASSESSMENT_TOOLS.map(t => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+          <div class="text-xs font-extrabold text-indigo-950">${t.name}</div>
+          <div class="mt-2 text-xs font-bold text-teal-700">الدرجة العظمى: ${t.max}</div>
+        </div>
+      `).join('');
+
+      const qList = document.getElementById('quizQuestionsList');
+      qList.innerHTML = QUIZ_QUESTIONS.map(q => {
+        const chosen = state.quizAnswers[q.id];
+        return `
+          <div class="rounded-2xl border border-slate-200 p-4 space-y-2.5 bg-slate-50/50">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-700">${q.ch} • سؤال ${q.id}</span>
+            </div>
+            <p class="text-sm font-extrabold text-slate-900">${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.opts.map((opt, idx) => {
+                const selected = chosen === idx;
+                let cls = 'bg-white border-slate-200 text-slate-800 hover:border-indigo-400';
+                if (state.quizSubmitted) {
+                  if (idx === q.ans) cls = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-extrabold';
+                  else if (selected) cls = 'bg-rose-100 border-rose-400 text-rose-900';
+                } else if (selected) {
+                  cls = 'bg-indigo-900 border-indigo-900 text-white';
+                }
+                return `
+                  <button type="button" onclick="selectQuizOption(${q.id}, ${idx})" class="text-right px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${state.quizSubmitted ? `<p class="text-xs text-teal-900 bg-teal-50 p-2.5 rounded-xl font-semibold">الشرح: ${q.exp}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      updateQuizScoreBadge();
+    }
+
+    function selectQuizOption(qId, idx) {
+      if (state.quizSubmitted) return;
+      state.quizAnswers[qId] = idx;
+      saveState();
+      renderAssessments();
+    }
+
+    function submitQuiz() {
+      state.quizSubmitted = true;
+      saveState();
+      renderAssessments();
+      const score = calcQuizScore();
+      showToast(`تم تسليم الاختبار! درجتك: ${score} من ${QUIZ_QUESTIONS.length}`, '🎯');
+    }
+
+    function calcQuizScore() {
+      return QUIZ_QUESTIONS.reduce((acc, q) => acc + (state.quizAnswers[q.id] === q.ans ? 1 : 0), 0);
+    }
+
+    function updateQuizScoreBadge() {
+      const badge = document.getElementById('quizScoreBadge');
+      if (!state.quizSubmitted) {
+        badge.textContent = `الأسئلة المجابة: ${Object.keys(state.quizAnswers).length} / ${QUIZ_QUESTIONS.length}`;
+      } else {
+        const s = calcQuizScore();
+        badge.textContent = `النتيجة: ${s} / ${QUIZ_QUESTIONS.length}`;
+      }
+    }
+
+    function renderClasses() {
+      const tabsBar = document.getElementById('classTabsBar');
+      const classes = Object.keys(CLASS_ROSTERS);
+      tabsBar.innerHTML = classes.map(cls => {
+        const active = state.activeClass === cls;
+        return `<button type="button" onclick="state.activeClass='${cls}'; saveState(); renderClasses();" class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${active ? 'bg-indigo-950 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">الفرقة ${cls} (${CLASS_ROSTERS[cls].length})</button>`;
+      }).join('');
+
+      const query = (document.getElementById('studentSearchInput').value || '').trim().toLowerCase();
+      const students = CLASS_ROSTERS[state.activeClass].filter(([, name, id]) =>
+        name.toLowerCase().includes(query) || id.includes(query)
+      );
+
+      document.getElementById('classStatsSummary').textContent =
+        `الفرقة ${state.activeClass}: عرض ${students.length} من ${CLASS_ROSTERS[state.activeClass].length} طالب`;
+
+      const tbody = document.getElementById('gradebookTableBody');
+      tbody.innerHTML = students.map(([serial, name, id]) => {
+        const g = state.grades[state.activeClass][id] || { diag:0,q1:0,q2:0,q3:0,q4:0,mid:0,proj:0,mock:0,hw:true,beh:'ملتزم' };
+        const qSum = Number(g.q1||0) + Number(g.q2||0) + Number(g.q3||0) + Number(g.q4||0);
+        const total = Number(g.diag||0) + qSum + Number(g.mid||0) + Number(g.proj||0) + Number(g.mock||0);
+        const pct = (total / 110) * 100;
+        const rating = pct >= 90 ? 'ممتاز' : pct >= 80 ? 'جيد جداً' : pct >= 65 ? 'جيد' : total === 0 ? '—' : 'يحتاج متابعة';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-bold text-slate-500">${serial}</td>
+            <td class="p-2.5 font-extrabold text-indigo-950 whitespace-nowrap">${name}</td>
+            <td class="p-2.5 font-mono text-xs text-slate-600">${id}</td>
+            <td class="p-2 text-center"><input type="number" min="0" max="20" value="${g.diag}" onchange="updateGrade('${id}','diag',this.value,20)" class="w-14 rounded-lg border border-slate-300 px-1.5 py-1 text-center text-xs" /></td>
+            <td class="p-2 text-center">
+              <div class="inline-flex gap-1">
+                <input type="number" min="0" max="10" value="${g.q1}" onchange="updateGrade('${id}','q1',this.value,10)" class="w-11 rounded border border-slate-300 px-1 py-0.5 text-center text-xs" title="قصير 1" />
+                <input type="number" min="0" max="10" value="${g.q2}" onchange="updateGrade('${id}','q2',this.value,10)" class="w-11 rounded border border-slate-300 px-1 py-0.5 text-center text-xs" title="قصير 2" />
+                <input type="number" min="0" max="10" value="${g.q3}" onchange="updateGrade('${id}','q3',this.value,10)" class="w-11 rounded border border-slate-300 px-1 py-0.5 text-center text-xs" title="قصير 3" />
+                <input type="number" min="0" max="10" value="${g.q4}" onchange="updateGrade('${id}','q4',this.value,10)" class="w-11 rounded border border-slate-300 px-1 py-0.5 text-center text-xs" title="قصير 4" />
+              </div>
+            </td>
+            <td class="p-2 text-center"><input type="number" min="0" max="20" value="${g.mid}" onchange="updateGrade('${id}','mid',this.value,20)" class="w-14 rounded-lg border border-slate-300 px-1.5 py-1 text-center text-xs" /></td>
+            <td class="p-2 text-center"><input type="number" min="0" max="10" value="${g.proj}" onchange="updateGrade('${id}','proj',this.value,10)" class="w-14 rounded-lg border border-slate-300 px-1.5 py-1 text-center text-xs" /></td>
+            <td class="p-2 text-center"><input type="number" min="0" max="20" value="${g.mock}" onchange="updateGrade('${id}','mock',this.value,20)" class="w-14 rounded-lg border border-slate-300 px-1.5 py-1 text-center text-xs" /></td>
+            <td class="p-2.5 text-center font-black text-indigo-900">${total}</td>
+            <td class="p-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-900">${rating}</span></td>
+            <td class="p-2.5 text-center"><input type="checkbox" ${g.hw ? 'checked' : ''} onchange="updateGradeBool('${id}','hw',this.checked)" class="w-4 h-4 accent-teal-600" /></td>
+            <td class="p-2.5 text-center">
+              <select onchange="updateGradeBeh('${id}',this.value)" class="rounded-lg border border-slate-300 text-xs px-1.5 py-1">
+                <option ${g.beh==='ملتزم'?'selected':''}>ملتزم</option>
+                <option ${g.beh==='متفاعل'?'selected':''}>متفاعل</option>
+                <option ${g.beh==='تنبيه'?'selected':''}>تنبيه</option>
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateGrade(studentId, field, val, max) {
+      const num = Math.max(0, Math.min(max, Number(val) || 0));
+      state.grades[state.activeClass][studentId][field] = num;
+      saveState();
+      renderClasses();
+    }
+    function updateGradeBool(studentId, field, checked) {
+      state.grades[state.activeClass][studentId][field] = checked;
+      saveState();
+    }
+    function updateGradeBeh(studentId, val) {
+      state.grades[state.activeClass][studentId].beh = val;
+      saveState();
+    }
+
+    function renderBadgesAndTracking() {
+      document.getElementById('badgesGrid').innerHTML = CHAPTERS.map(ch => {
+        const b = state.badges[ch.id] || { mastery: false, activity: false };
+        return `
+          <div class="rounded-2xl border border-slate-200 p-4 space-y-3 bg-gradient-to-b from-slate-50 to-white">
+            <div class="text-xs font-bold text-slate-500">${ch.title}</div>
+            <div class="text-base font-black text-indigo-950">🏅 ${ch.badge}</div>
+            <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+              <input type="checkbox" ${b.mastery ? 'checked' : ''} onchange="state.badges[${ch.id}].mastery=this.checked; saveState();" class="accent-indigo-600" />
+              <span>إتقان التدريبات مكتمل</span>
+            </label>
+            <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+              <input type="checkbox" ${b.activity ? 'checked' : ''} onchange="state.badges[${ch.id}].activity=this.checked; saveState();" class="accent-amber-500" />
+              <span>تميز في الأنشطة</span>
+            </label>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('weeklyTrackerBody').innerHTML = state.weekly.map((w, i) => `
+        <tr>
+          <td class="p-2.5 font-extrabold text-indigo-950">الأسبوع ${w.week}</td>
+          <td class="p-2.5"><input type="date" value="${w.date}" onchange="state.weekly[${i}].date=this.value; saveState();" class="rounded-lg border border-slate-300 px-2 py-1 text-xs" /></td>
+          <td class="p-2.5"><input type="text" value="${w.lessons}" placeholder="مثال: 6-1 ، 6-2" onchange="state.weekly[${i}].lessons=this.value; saveState();" class="w-full rounded-lg border border-slate-300 px-2.5 py-1 text-xs" /></td>
+          <td class="p-2.5">
+            <select onchange="state.weekly[${i}].rating=this.value; saveState();" class="rounded-lg border border-slate-300 px-2 py-1 text-xs">
+              <option ${w.rating==='ممتاز'?'selected':''}>ممتاز</option>
+              <option ${w.rating==='جيد'?'selected':''}>جيد</option>
+              <option ${w.rating==='ناقص'?'selected':''}>ناقص</option>
+            </select>
+          </td>
+          <td class="p-2.5 text-center"><input type="checkbox" ${w.parentSigned ? 'checked' : ''} onchange="state.weekly[${i}].parentSigned=this.checked; saveState();" class="w-4 h-4 accent-teal-600" /></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('commList').innerHTML = state.comms.map(c => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+          <div>
+            <span class="font-extrabold text-indigo-950">${c.student}</span>
+            <span class="text-slate-400 mx-2">•</span>
+            <span class="text-slate-700">${c.note}</span>
+          </div>
+          <span class="text-xs text-slate-400 font-mono">${c.date}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderProgress();
+      renderOverview();
+      renderCurriculum();
+      renderAssessments();
+      renderClasses();
+      renderBadgesAndTracking();
+    }
+
+    // =========================================================================
+    // 5. EXPORT, PRINT & RESET
+    // =========================================================================
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob(['\uFEFF' + content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJson() {
+      downloadFile('abdelbaset_math_2027_backup.json', JSON.stringify(state, null, 2), 'application/json');
+      showToast('تم تصدير النسخة الاحتياطية JSON');
+    }
+
+    function exportCsv() {
+      const rows = [['الفرقة', 'التسلسل', 'اسم الطالب', 'الرقم الشخصي', 'تشخيصي', 'قصير1', 'قصير2', 'قصير3', 'قصير4', 'منتصف', 'أنشطة', 'تجريبي', 'المجموع', 'السلوك']];
+      Object.entries(CLASS_ROSTERS).forEach(([cls, list]) => {
+        list.forEach(([serial, name, id]) => {
+          const g = state.grades[cls][id];
+          const total = Number(g.diag)+Number(g.q1)+Number(g.q2)+Number(g.q3)+Number(g.q4)+Number(g.mid)+Number(g.proj)+Number(g.mock);
+          rows.push([cls, serial, `"${name}"`, id, g.diag, g.q1, g.q2, g.q3, g.q4, g.mid, g.proj, g.mock, total, g.beh]);
+        });
+      });
+      downloadFile('abdelbaset_math_grades_2027.csv', rows.map(r => r.join(',')).join('\n'), 'text/csv;charset=utf-8;');
+      showToast('تم تصدير سجل الدرجات CSV');
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS & INIT
+    // =========================================================================
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+    document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
+    document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = buildDefaultState();
+      renderAll();
+      showToast('تمت إعادة ضبط جميع البيانات إلى الوضع الافتراضي', '🔄');
+    });
+    document.getElementById('studentSearchInput').addEventListener('input', renderClasses);
+    document.getElementById('submitQuizBtn').addEventListener('click', submitQuiz);
+    document.getElementById('startQuizBtn').addEventListener('click', () => {
+      state.quizSubmitted = false;
+      saveState();
+      renderAssessments();
+      document.getElementById('quizContainer').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      state.quizAnswers = {};
+      state.quizSubmitted = false;
+      saveState();
+      renderAssessments();
+      showToast('تمت إعادة تعيين الاختبار');
+    });
+    document.getElementById('commForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const student = document.getElementById('commStudent').value.trim();
+      const note = document.getElementById('commNote').value.trim();
+      if (!student || !note) return;
+      state.comms.unshift({ date: new Date().toISOString().slice(0, 10), student, note });
+      saveState();
+      e.target.reset();
+      renderBadgesAndTracking();
+      showToast('تمت إضافة الرسالة إلى سجل التواصل');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
